@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>11. Sınıf Tarih Çengel Bulmaca</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(to right,#e3eafc,#f7f7f7);
+    text-align:center;
+}
+
+h1{
+    color: darkred;
+}
+
+.container{
+    width: 90%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 15px gray;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns: repeat(10, 40px);
+    justify-content:center;
+    gap:2px;
+    margin-top:20px;
+}
+
+input{
+    width:38px;
+    height:38px;
+    text-align:center;
+    font-size:18px;
+    text-transform:uppercase;
+    border:1px solid #999;
+}
+
+.black{
+    background:black;
+    border:none;
+}
+
+button{
+    margin:10px;
+    padding:10px 15px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:darkblue;
+    color:white;
+}
+
+button:hover{
+    background:navy;
+}
+
+#clues{
+    text-align:left;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🏛️ 11. Sınıf Tarih Çengel Bulmaca</h1>
+<p>Boş kareleri doldur!</p>
+
+<div class="grid" id="grid"></div>
+
+<button onclick="check()">✔ Kontrol Et</button>
+<button onclick="hint()">💡 İpucu</button>
+<button onclick="resetGame()">🔄 Yenile</button>
+
+<div id="clues">
+<h3>📌 İpuçları</h3>
+<p>1️⃣ Osmanlı’nın kurucusu → OSMAN</p>
+<p>2️⃣ İstanbul’u fetheden padişah → FATİH</p>
+<p>3️⃣ Osmanlı’da en güçlü padişah → KANUNİ</p>
+</div>
+
+<p id="result"></p>
+</div>
+
+<script>
+
+// 10x10 grid oluştur
+const grid = document.getElementById("grid");
+
+// basit çengel yerleşimi
+const layout = [
+["O","S","M","A","N","","","","",""],
+["","","","","F","","","","",""],
+["","","","","A","","","","",""],
+["","","","","T","","","","",""],
+["","","","","İ","","","","",""],
+["","","K","A","N","U","N","İ","",""],
+["","","","","","","","","",""],
+["","","","","","","","","",""],
+["","","","","","","","","",""],
+["","","","","","","","","",""]
+];
+
+let inputs = [];
+
+function createGrid(){
+    grid.innerHTML = "";
+    inputs = [];
+
+    for(let i=0;i<10;i++){
+        for(let j=0;j<10;j++){
+            let input = document.createElement("input");
+
+            if(layout[i][j] === ""){
+                input.classList.add("black");
+                input.disabled = true;
+            } else {
+                input.value = "";
+            }
+
+            grid.appendChild(input);
+            inputs.push({el:input, answer:layout[i][j]});
+        }
+    }
+}
+
+function check(){
+    let correct = 0;
+
+    inputs.forEach(cell=>{
+        if(!cell.el.disabled){
+            if(cell.el.value.toUpperCase() === cell.answer){
+                correct++;
+                cell.el.style.background="lightgreen";
+            } else {
+                cell.el.style.background="lightcoral";
+            }
+        }
+    });
+
+    document.getElementById("result").innerText =
+    "Doğru harf sayısı: " + correct;
+}
+
+function hint(){
+    let empty = inputs.find(c=>!c.el.disabled && c.el.value==="");
+    if(empty){
+        empty.el.value = empty.answer;
+        empty.el.style.background="yellow";
+    }
+}
+
+function resetGame(){
+    createGrid();
+    document.getElementById("result").innerText="";
+}
+
+createGrid();
+
+</script>
+
+</body>
+  </html>
